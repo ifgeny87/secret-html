@@ -1,0 +1,38 @@
+{
+	"name": "secret-html",
+	"private": true,
+	"version": "0.1.0",
+	"scripts": {
+		"cleanup": "rm -rf build/ dist/ node_modules/ package-lock.json",
+		"dev:frontend": "vite --config apps/frontend/vite.config.ts",
+		"build:frontend": "vite build --config apps/frontend/vite.config.ts",
+		"build:frontend:debug": "BUILD_DEBUG=1 vite build --config apps/frontend/vite.config.ts",
+		"build:tools": "node scripts/build_puzzle_tools.mjs",
+		"build:tools:debug": "node scripts/build_puzzle_tools.mjs --debug",
+		"build:optimize": "node scripts/optimize_build.mjs",
+		"build:optimize:debug": "node scripts/optimize_build.mjs --debug",
+		"build": "npm run build:frontend && npm run build:tools && npm run build:optimize",
+		"build:debug": "npm run build:frontend:debug && npm run build:tools:debug && npm run build:optimize:debug",
+		"test": "bash env/01-development/scripts/tests_run.sh",
+		"release:build": "bash scripts/release_build.sh",
+		"release:push": "bash scripts/release_push.sh"
+	},
+	"dependencies": {
+		"react": "19.1.1",
+		"react-dom": "19.1.1"
+	},
+	"devDependencies": {
+		"@types/node": "24.5.2",
+		"@types/react": "19.1.13",
+		"@types/react-dom": "19.1.9",
+		"@vitejs/plugin-react": "5.0.2",
+		"clean-css": "5.3.3",
+		"esbuild": "0.27.4",
+		"html-minifier-terser": "7.2.0",
+		"sass": "1.93.2",
+		"terser": "5.44.0",
+		"typescript": "5.9.2",
+		"vite": "7.1.5",
+		"vite-tsconfig-paths": "6.1.1"
+	}
+}
